@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediQueue AI - Healthcare Triage</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="brand-bar">
+      <div class="brand-logo">MediQueue AI</div>
+      <div class="brand-tagline" data-i18n="tagline">Smart symptom triage for calmer hospital visits</div>
+    </header>
+
+    <nav class="breadcrumb-nav hidden" id="breadcrumbNav">
+      <span class="breadcrumb-item active" id="breadcrumb1" data-i18n="stepLanguage">Language</span>
+      <span class="breadcrumb-separator">•</span>
+      <span class="breadcrumb-item" id="breadcrumb2" data-i18n="stepDetails">Patient Details</span>
+      <span class="breadcrumb-separator">•</span>
+      <span class="breadcrumb-item" id="breadcrumb3" data-i18n="stepSymptoms">Symptoms</span>
+      <span class="breadcrumb-separator">•</span>
+      <span class="breadcrumb-item" id="breadcrumb4" data-i18n="stepAnalysis">Analysis</span>
+      <span class="breadcrumb-separator">•</span>
+      <span class="breadcrumb-item" id="breadcrumb5" data-i18n="stepResult">Result</span>
+    </nav>
+
+    <main class="content-card">
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-step active" data-step="0" data-i18n="stepLanguage">Language</div>
+        <div class="progress-step" data-step="1" data-i18n="stepDetails">Details</div>
+        <div class="progress-step" data-step="2" data-i18n="stepSymptoms">Symptoms</div>
+        <div class="progress-step" data-step="3" data-i18n="stepAnalysis">Analyzing</div>
+        <div class="progress-step" data-step="4" data-i18n="stepResult">Result</div>
+      </div>
+
+      <section class="page page-language" id="pageLanguage">
+        <div class="page-heading" data-i18n="languageHeading">Choose your language</div>
+        <div class="language-grid">
+          <button class="language-card" data-lang="en" data-i18n="languageEnglish">English</button>
+          <button class="language-card" data-lang="hi" data-i18n="languageHindi">Hindi</button>
+          <button class="language-card" data-lang="kn" data-i18n="languageKannada">Kannada</button>
+        </div>
+      </section>
+
+      <section class="page page-details hidden" id="pageDetails">
+        <div class="page-heading" data-i18n="detailsHeading">Patient Details</div>
+        <form id="detailsForm" class="form-grid">
+          <label>
+            <span data-i18n="labelName">Name</span>
+            <input type="text" id="name" name="name" placeholder="John Doe" />
+          </label>
+          <label>
+            <span data-i18n="labelAge">Age</span>
+            <input type="number" id="age" name="age" min="0" max="120" />
+          </label>
+          <label>
+            <span data-i18n="labelGender">Gender</span>
+            <select id="gender" name="gender">
+              <option value="" data-i18n="selectOption">Select</option>
+              <option value="Male" data-i18n="genderMale">Male</option>
+              <option value="Female" data-i18n="genderFemale">Female</option>
+              <option value="Other" data-i18n="genderOther">Other</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="labelOccupation">Occupation</span>
+            <input type="text" id="occupation" name="occupation" placeholder="Teacher" />
+          </label>
+          <label>
+            <span data-i18n="labelBloodGroup">Blood group</span>
+            <input type="text" id="bloodGroup" name="bloodGroup" placeholder="A+" />
+          </label>
+          <label class="full-width">
+            <span data-i18n="labelAddress">Address</span>
+            <input type="text" id="address" name="address" placeholder="City, Street, Area" />
+          </label>
+          <label class="full-width">
+            <span data-i18n="labelDoctorNumber">Family doctor mobile number</span>
+            <input type="tel" id="doctorNumber" name="doctorNumber" placeholder="+91 98765 43210" />
+          </label>
+        </form>
+      </section>
+
+      <section class="page page-symptoms hidden" id="pageSymptoms">
+        <div class="page-heading" data-i18n="symptomsHeading">Tell us about your symptoms</div>
+        <div class="symptom-grid" id="symptomGrid">
+          <button type="button" class="symptom-button" data-symptom="Fever" data-i18n="symptomFever">Fever</button>
+          <button type="button" class="symptom-button" data-symptom="Cough" data-i18n="symptomCough">Cough</button>
+          <button type="button" class="symptom-button" data-symptom="Chest pain" data-i18n="symptomChestPain">Chest pain</button>
+          <button type="button" class="symptom-button" data-symptom="Headache" data-i18n="symptomHeadache">Headache</button>
+          <button type="button" class="symptom-button" data-symptom="Breathing difficulty" data-i18n="symptomBreathing">Breathing difficulty</button>
+          <button type="button" class="symptom-button" data-symptom="Vomiting" data-i18n="symptomVomiting">Vomiting</button>
+          <button type="button" class="symptom-button" data-symptom="Dizziness" data-i18n="symptomDizziness">Dizziness</button>
+          <button type="button" class="symptom-button" data-symptom="Weakness" data-i18n="symptomWeakness">Weakness</button>
+          <button type="button" class="symptom-button" data-symptom="Injury" data-i18n="symptomInjury">Injury</button>
+          <button type="button" class="symptom-button" data-symptom="Pregnancy-related symptoms" data-i18n="symptomPregnancy">Pregnancy-related symptoms</button>
+        </div>
+        <div class="field-group">
+          <label class="range-label">
+            <span data-i18n="labelPainLevel">Pain level</span>
+            <span id="painLabel" class="range-value">5</span>
+          </label>
+          <input type="range" id="painLevel" min="0" max="10" value="5" />
+        </div>
+        <div class="field-group">
+          <label>
+            <span data-i18n="labelDuration">Symptom duration</span>
+            <input type="text" id="duration" placeholder="2 days" />
+          </label>
+        </div>
+        <div class="field-group full-width">
+          <label>
+            <span data-i18n="labelOtherSymptoms">Other symptoms</span>
+            <textarea id="otherSymptoms" rows="3" placeholder="Describe additional concerns"></textarea>
+          </label>
+        </div>
+        <p class="helper-text" data-i18n="helperManualSymptom">If your symptoms are not listed, type them above.</p>
+      </section>
+
+      <section class="page page-loading hidden" id="pageLoading">
+        <div class="loading-circle"></div>
+        <h2 data-i18n="loadingHeading">AI is analyzing your symptoms...</h2>
+        <p data-i18n="loadingSubheading">Please wait while we prepare a safe recommendation.</p>
+      </section>
+
+      <section class="page page-result hidden" id="pageResult">
+        <div class="result-banner" data-i18n="resultHeading">Your triage result is ready</div>
+        <div class="result-grid">
+          <div class="result-card alert-card hidden" id="emergencyCard">
+            <div class="alert-title" data-i18n="emergencyAlertTitle">Emergency Alert</div>
+            <p id="emergencyMessage"></p>
+          </div>
+          <div class="result-card">
+            <div class="result-title" data-i18n="riskLabel">Urgency level</div>
+            <p id="riskLevel"></p>
+          </div>
+          <div class="result-card">
+            <div class="result-title" data-i18n="departmentLabel">Recommended department</div>
+            <p id="recommendedDepartment"></p>
+          </div>
+          <div class="result-card">
+            <div class="result-title" data-i18n="explanationLabel">Possible risk explanation</div>
+            <p id="explanation"></p>
+          </div>
+          <div class="result-card">
+            <div class="result-title" data-i18n="actionLabel">Immediate action suggestion</div>
+            <p id="action"></p>
+          </div>
+          <div class="result-card">
+            <div class="result-title" data-i18n="priorityLabel">OPD priority status</div>
+            <p id="priorityStatus"></p>
+          </div>
+          <div class="result-card">
+            <div class="result-title" data-i18n="treatmentLabel">Suggested treatment option</div>
+            <p id="treatmentOption"></p>
+          </div>
+        </div>
+        <p class="disclaimer" data-i18n="disclaimer">This system provides triage support only and does not replace professional medical advice.</p>
+      </section>
+
+      <div class="button-row">
+        <button class="nav-button ghost-button hidden" id="backButton" data-i18n="buttonBack">Back</button>
+        <button class="nav-button main-button hidden" id="nextButton" data-i18n="buttonNext">Next</button>
+        <button class="nav-button restart-button hidden" id="restartButton" data-i18n="buttonRestart">Start New Assessment</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/language.js"></script>
+  <script src="js/triage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
